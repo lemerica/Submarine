@@ -80,8 +80,40 @@ pip install -r requirements.txt
 > Это **не обязательно**. При первом запуске `submarine.py` сам доустановит недостающие
 > пакеты (`aiohttp`, `dnspython`, `rich`) через `pip` — инструмент работает из одной строки.
 > Отключить авто-доустановку: флаг `--no-bootstrap` или переменная окружения `SUBMARINE_NO_BOOTSTRAP=1`.
+>
+> ⚠️ На **Kali / Debian / Ubuntu** авто-доустановка не сработает: системный Python помечен как
+> *externally-managed* (PEP 668) и блокирует `pip`. См. блок ниже.
 
 Требуется **Python 3.10+** (используются `X | None`-аннотации).
+
+<details>
+<summary><b>🐧 Установка на Kali / Debian / Ubuntu (ошибка <code>externally-managed-environment</code>)</b></summary>
+
+На свежих Debian-дистрибутивах (включая **Kali**) системный Python запрещает ставить пакеты
+глобально (PEP 668), поэтому и `pip install .`, и авто-bootstrap падают с
+`error: externally-managed-environment`. Это не баг инструмента. Любой из вариантов решает проблему:
+
+```bash
+# A — pipx (рекомендуется для CLI: изолирует и кладёт команду `submarine` в PATH)
+sudo apt install pipx
+pipx install .
+submarine -u example.com
+
+# B — virtualenv
+python3 -m venv .venv
+source .venv/bin/activate
+pip install .
+submarine -u example.com
+
+# C — зависимости из apt, запуск напрямую (без pip и установки)
+sudo apt install python3-aiohttp python3-dnspython python3-rich
+python3 submarine.py -u example.com --no-bootstrap
+```
+
+> Костыль `pip install . --break-system-packages` тоже сработает, но так можно поломать
+> системный Python — лучше venv или pipx.
+
+</details>
 
 ## 🚀 Запуск (команда `submarine`)
 
@@ -261,7 +293,7 @@ submarine -h                                               # полная док
 
 ## 🙏 Благодарности
 
-- [ProjectDiscovery](https://github.com/projectdiscovery) — идея и UX.
+- [ProjectDiscovery](https://github.com/projectdiscovery) — (идея и UX).
 - [EdOverflow / can-i-take-over-xyz](https://github.com/EdOverflow/can-i-take-over-xyz) — база отпечатков.
 - [Textualize / rich](https://github.com/Textualize/rich) — вывод в терминал.
 
