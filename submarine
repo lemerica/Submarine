@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# submarine launcher for Linux/macOS (run without the "python" prefix).
+# chmod +x submarine && ./submarine -u example.com  (or put it on PATH)
+exec python3 "$(dirname "$0")/github.py" "$@"

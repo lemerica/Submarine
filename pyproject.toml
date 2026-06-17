@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "submarine"
+version = "1.1.0"
+description = "Passive subdomain enumeration (OSINT) + Subdomain Takeover scanner. Single-file, auto-bootstrap."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["security", "osint", "subdomain", "takeover", "subfinder", "pentest", "bugbounty"]
+dependencies = [
+    "aiohttp>=3.9",
+    "dnspython>=2.6",
+    "rich>=13.0",
+]
+
+[project.urls]
+"Inspiration (subfinder)" = "https://github.com/projectdiscovery/subfinder"
+"Fingerprints (can-i-take-over-xyz)" = "https://github.com/EdOverflow/can-i-take-over-xyz"
+
+[project.scripts]
+submarine = "github:main"
+
+[tool.setuptools]
+py-modules = ["github"]

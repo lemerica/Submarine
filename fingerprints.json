@@ -1,0 +1,194 @@
+{
+  "_comment": "База отпечатков уязвимых к Subdomain Takeover сервисов. Формат вдохновлён can-i-take-over-xyz (EdOverflow) и subjack/SubOver. Поля: service - имя сервиса; cname - подстроки, которые ищутся в CNAME-цели; fingerprint - подстроки в теле HTTP-ответа, подтверждающие 'страницу-заглушку'; nxdomain - если true, захват подтверждается тем, что CNAME-цель не резолвится (NXDOMAIN); vulnerable - известно ли, что сервис реально захватывается (true) или это пограничный/спорный случай (false).",
+  "fingerprints": [
+    {
+      "service": "AWS S3 Bucket",
+      "cname": ["s3.amazonaws.com", "s3-website", "s3.dualstack", ".s3."],
+      "fingerprint": ["The specified bucket does not exist", "NoSuchBucket"],
+      "nxdomain": false,
+      "vulnerable": true
+    },
+    {
+      "service": "AWS Elastic Beanstalk",
+      "cname": ["elasticbeanstalk.com"],
+      "fingerprint": [],
+      "nxdomain": true,
+      "vulnerable": true
+    },
+    {
+      "service": "GitHub Pages",
+      "cname": ["github.io", "github.map.fastly.net"],
+      "fingerprint": ["There isn't a GitHub Pages site here.", "For root URLs (like http://example.com/) you must provide an index.html file"],
+      "nxdomain": false,
+      "vulnerable": true
+    },
+    {
+      "service": "Heroku",
+      "cname": ["herokuapp.com", "herokudns.com", "herokussl.com"],
+      "fingerprint": ["No such app", "herokucdn.com/error-pages/no-such-app.html"],
+      "nxdomain": false,
+      "vulnerable": true
+    },
+    {
+      "service": "Shopify",
+      "cname": ["myshopify.com"],
+      "fingerprint": ["Sorry, this shop is currently unavailable.", "Only one step left!"],
+      "nxdomain": false,
+      "vulnerable": false
+    },
+    {
+      "service": "Zendesk",
+      "cname": ["zendesk.com"],
+      "fingerprint": ["Help Center Closed", "this help center no longer exists"],
+      "nxdomain": false,
+      "vulnerable": false
+    },
+    {
+      "service": "Fastly",
+      "cname": ["fastly.net"],
+      "fingerprint": ["Fastly error: unknown domain", "Please check that this domain has been added to a service"],
+      "nxdomain": false,
+      "vulnerable": false
+    },
+    {
+      "service": "Pantheon",
+      "cname": ["pantheonsite.io"],
+      "fingerprint": ["The gods are wise, but do not know of the site which you seek.", "404 error unknown site!"],
+      "nxdomain": false,
+      "vulnerable": true
+    },
+    {
+      "service": "Tumblr",
+      "cname": ["domains.tumblr.com"],
+      "fingerprint": ["Whatever you were looking for doesn't currently exist at this address.", "There's nothing here."],
+      "nxdomain": false,
+      "vulnerable": false
+    },
+    {
+      "service": "WordPress",
+      "cname": ["wordpress.com"],
+      "fingerprint": ["Do you want to register"],
+      "nxdomain": false,
+      "vulnerable": false
+    },
+    {
+      "service": "Ghost",
+      "cname": ["ghost.io"],
+      "fingerprint": ["The thing you were looking for is no longer here, or never was"],
+      "nxdomain": false,
+      "vulnerable": false
+    },
+    {
+      "service": "Surge.sh",
+      "cname": ["surge.sh"],
+      "fingerprint": ["project not found"],
+      "nxdomain": false,
+      "vulnerable": true
+    },
+    {
+      "service": "Bitbucket",
+      "cname": ["bitbucket.io"],
+      "fingerprint": ["Repository not found"],
+      "nxdomain": false,
+      "vulnerable": true
+    },
+    {
+      "service": "Help Scout",
+      "cname": ["helpscoutdocs.com"],
+      "fingerprint": ["No settings were found for this company:"],
+      "nxdomain": false,
+      "vulnerable": true
+    },
+    {
+      "service": "Unbounce",
+      "cname": ["unbouncepages.com"],
+      "fingerprint": ["The requested URL was not found on this server."],
+      "nxdomain": false,
+      "vulnerable": false
+    },
+    {
+      "service": "Readme.io",
+      "cname": ["readme.io"],
+      "fingerprint": ["Project doesnt exist... yet!"],
+      "nxdomain": false,
+      "vulnerable": false
+    },
+    {
+      "service": "Tilda",
+      "cname": ["tilda.ws"],
+      "fingerprint": ["Please renew your subscription", "Domain has been assigned"],
+      "nxdomain": false,
+      "vulnerable": false
+    },
+    {
+      "service": "Webflow",
+      "cname": ["proxy-ssl.webflow.com", "proxy.webflow.com", "webflow.io"],
+      "fingerprint": ["The page you are looking for doesn't exist or has been moved."],
+      "nxdomain": false,
+      "vulnerable": false
+    },
+    {
+      "service": "Acquia",
+      "cname": ["acquia-sites.com", "acquia-test.co"],
+      "fingerprint": ["The site you are looking for could not be found.", "Web Site Not Found"],
+      "nxdomain": false,
+      "vulnerable": false
+    },
+    {
+      "service": "Microsoft Azure",
+      "cname": ["azurewebsites.net", "cloudapp.net", "cloudapp.azure.com", "trafficmanager.net", "blob.core.windows.net", "azure-api.net", "azurehdinsight.net", "azureedge.net", "azurecontainer.io", "azurefd.net"],
+      "fingerprint": ["404 Web Site not found"],
+      "nxdomain": true,
+      "vulnerable": true
+    },
+    {
+      "service": "Netlify",
+      "cname": ["netlify.app", "netlify.com"],
+      "fingerprint": ["Not Found - Request ID"],
+      "nxdomain": false,
+      "vulnerable": false
+    },
+    {
+      "service": "Strikingly",
+      "cname": ["s.strikinglydns.com", "strikingly.com"],
+      "fingerprint": ["But if you're looking to build your own website,", "you've followed a broken link"],
+      "nxdomain": false,
+      "vulnerable": true
+    },
+    {
+      "service": "UserVoice",
+      "cname": ["uservoice.com"],
+      "fingerprint": ["This UserVoice subdomain is currently available!"],
+      "nxdomain": false,
+      "vulnerable": true
+    },
+    {
+      "service": "Wishpond",
+      "cname": ["wishpond.com"],
+      "fingerprint": ["https://www.wishpond.com/404?campaign=true"],
+      "nxdomain": false,
+      "vulnerable": true
+    },
+    {
+      "service": "AfterShip",
+      "cname": ["aftership.com"],
+      "fingerprint": ["Oops.</h2><p class=\"text-muted\">The page you're looking for doesn't exist."],
+      "nxdomain": false,
+      "vulnerable": true
+    },
+    {
+      "service": "Help Juice",
+      "cname": ["helpjuice.com"],
+      "fingerprint": ["We could not find what you're looking for."],
+      "nxdomain": false,
+      "vulnerable": true
+    },
+    {
+      "service": "Cargo Collective",
+      "cname": ["cargocollective.com"],
+      "fingerprint": ["If you're moving your domain away from Cargo you must make this configuration through your registrar's DNS control panel."],
+      "nxdomain": false,
+      "vulnerable": false
+    }
+  ]
+}
