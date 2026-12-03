@@ -83,7 +83,7 @@ pip install -r requirements.txt
 > ⚠️ На **Kali / Debian / Ubuntu** авто-доустановка не сработает: системный Python помечен как
 > *externally-managed* (PEP 668) и блокирует `pip`. См. блок ниже.
 
-Требуется **Python 3.10+** (используются `X | None`-аннотации).
+Требуется **Python 3.8+** (используются `X | None`-аннотации).
 
 <details>
 <summary><b>🐧 Установка на Kali / Debian / Ubuntu (ошибка <code>externally-managed-environment</code>)</b></summary>
